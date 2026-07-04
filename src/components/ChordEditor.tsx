@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2, Volume2, AudioLines } from "lucide-react";
 import Fretboard from "./Fretboard";
+import { strumChord, arpeggiateChord } from "@/lib/guitar-audio";
 import type { Barre, FretArray } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -192,6 +193,14 @@ export default function ChordEditor({ initial, onSave, onCancel }: Props) {
         <Label>Preview</Label>
         <div className="rounded-lg border bg-background p-3">
           <Fretboard frets={frets} baseFret={baseFret} barres={barres} scale={1.6} />
+        </div>
+        <div className="flex gap-2">
+          <Button variant="outline" size="sm" onClick={() => strumChord(frets)}>
+            <Volume2 className="size-4" /> Strum
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => arpeggiateChord(frets)}>
+            <AudioLines className="size-4" /> Arpeggio
+          </Button>
         </div>
         <div className="mt-auto flex gap-2 self-stretch">
           <Button variant="ghost" className="flex-1" onClick={onCancel}>

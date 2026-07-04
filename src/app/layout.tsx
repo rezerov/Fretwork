@@ -3,6 +3,7 @@ import "./globals.css";
 import { AuthProvider } from "@/lib/auth";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AccentProvider } from "@/components/accent-provider";
+import { ToneProvider } from "@/components/tone-provider";
 
 export const metadata: Metadata = {
   title: "Fretwork — guitar practice",
@@ -29,7 +30,9 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <AccentProvider>
-            <AuthProvider>{children}</AuthProvider>
+            <ToneProvider>
+              <AuthProvider>{children}</AuthProvider>
+            </ToneProvider>
           </AccentProvider>
         </ThemeProvider>
       </body>

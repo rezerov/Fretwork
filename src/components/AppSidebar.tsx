@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Guitar,
+  Grid3x3,
   Ear,
   Timer,
   Activity,
@@ -20,6 +21,7 @@ import { useAuth } from "@/lib/auth";
 
 const NAV = [
   { href: "/chords", label: "Chords", icon: Guitar },
+  { href: "/scales", label: "Scales", icon: Grid3x3 },
   { href: "/ear-training", label: "Ear Training", icon: Ear },
   { href: "/routines", label: "Routine", icon: Timer },
   { href: "/rhythm", label: "Rhythm", icon: Activity },

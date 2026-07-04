@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Square } from "lucide-react";
+import { ArrowLeft, Square, Volume2 } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { watchChords } from "@/lib/db";
 import type { Chord } from "@/lib/types";
 import Fretboard from "@/components/Fretboard";
 import CircularTimer from "@/components/CircularTimer";
 import { beep, primeAudio } from "@/lib/sound";
+import { strumChord } from "@/lib/guitar-audio";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
@@ -22,6 +23,7 @@ export default function ChallengePage() {
   const [secondsPer, setSecondsPer] = useState(3);
   const [random, setRandom] = useState(true);
   const [sound, setSound] = useState(true);
+  const [hear, setHear] = useState(false);
 
   const [running, setRunning] = useState(false);
   const [current, setCurrent] = useState<Chord | null>(null);
@@ -62,10 +64,12 @@ export default function ChallengePage() {
     primeAudio();
     poolRef.current = pool;
     lastIdxRef.current = -1;
-    setCurrent(pickNext());
+    const first = pickNext();
+    setCurrent(first);
     setNextChord(pickNext());
     setRemaining(secondsPer);
     setRunning(true);
+    if (hear) strumChord(first.frets);
   }
 
   function stop() {
@@ -81,6 +85,7 @@ export default function ChallengePage() {
       setRemaining((r) => {
         if (r > 1) return r - 1;
         if (sound) beep(880, 110);
+        if (hear && nextChord) strumChord(nextChord.frets);
         setCurrent(nextChord);
         setNextChord(pickNext());
         return secondsPer;
@@ -90,7 +95,7 @@ export default function ChallengePage() {
       if (tickRef.current) clearInterval(tickRef.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [running, nextChord, secondsPer, sound]);
+  }, [running, nextChord, secondsPer, sound, hear]);
 
   if (!user) return null;
 
@@ -110,6 +115,9 @@ export default function ChallengePage() {
           <CircularTimer progress={remaining / secondsPer} size={220}>
             <Fretboard frets={current.frets} baseFret={current.baseFret} barres={current.barres} scale={1.7} />
           </CircularTimer>
+          <Button variant="outline" size="sm" onClick={() => strumChord(current.frets)}>
+            <Volume2 className="size-4" /> Strum
+          </Button>
           {nextChord && (
             <div className="text-sm text-muted-foreground">
               next: <span className="font-medium text-foreground">{nextChord.name}</span>
@@ -157,6 +165,9 @@ export default function ChallengePage() {
               </label>
               <label className="flex items-center gap-2 text-sm">
                 <Switch checked={sound} onCheckedChange={setSound} /> Sound cue
+              </label>
+              <label className="flex items-center gap-2 text-sm">
+                <Switch checked={hear} onCheckedChange={setHear} /> Hear chord
               </label>
             </div>
           </Card>

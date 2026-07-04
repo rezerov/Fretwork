@@ -168,7 +168,7 @@ export default function EarTrainingPage() {
           ) : (
             <div className="flex flex-col gap-3">
               {filtered.map((e) => (
-                <Card key={e.id} className="gap-3">
+                <Card key={e.id} className="gap-3 transition-colors hover:border-primary/40">
                   <div className="flex items-baseline justify-between gap-3">
                     <div className="font-semibold">{e.title}</div>
                     {e.key && <Badge variant="muted">{e.key}</Badge>}

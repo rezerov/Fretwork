@@ -80,7 +80,7 @@ export default function RoutinesPage() {
       ) : (
         <div className="flex flex-col gap-3">
           {routines.map((r) => (
-            <Card key={r.id} className="gap-3">
+            <Card key={r.id} className="gap-3 transition-colors hover:border-primary/40">
               <div className="flex items-baseline justify-between gap-3">
                 <div className="font-semibold">{r.name}</div>
                 <Badge variant="muted">{fmt(totalSeconds(r))}</Badge>
